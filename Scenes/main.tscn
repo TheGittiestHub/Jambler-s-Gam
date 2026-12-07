@@ -1,9 +1,3 @@
 [gd_scene format=3 uid="uid://cuskqg67j4e4i"]
 
 [node name="Main" type="Node2D" unique_id=1750455012]
-
-[node name="Character" parent="." unique_id=1437949332]
-position = Vector2(74, 76)
-
-[node name="Flying enemy" parent="." unique_id=1875680491]
-position = Vector2(1075, 64)
