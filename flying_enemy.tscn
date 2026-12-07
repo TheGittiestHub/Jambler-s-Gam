@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bb1r211o5brvr"]
+
+[ext_resource type="Script" uid="uid://br837cjf3nimw" path="res://flying_enemy.gd" id="1_2t4jl"]
+[ext_resource type="Script" uid="uid://r3tc4tfvshfl" path="res://timer.gd" id="2_4apei"]
+[ext_resource type="Texture2D" uid="uid://cvb2sbmg5pt25" path="res://Art/icon.svg" id="2_ve0v3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y4dna"]
+radius = 60.133186
+
+[node name="Flying enemy" type="Node2D" unique_id=1875680491]
+script = ExtResource("1_2t4jl")
+
+[node name="respawn timer" type="Timer" parent="." unique_id=1545773930]
+wait_time = 4.0
+script = ExtResource("2_4apei")
+
+[node name="Flying enemy sprite" type="Sprite2D" parent="." unique_id=913267174]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ve0v3")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=864364234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=421440946]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_y4dna")
+
+[connection signal="timeout" from="respawn timer" to="." method="_on_respawn_timer_timeout"]
+[connection signal="timeout" from="respawn timer" to="respawn timer" method="_on_timeout"]
