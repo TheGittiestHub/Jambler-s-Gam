@@ -1,7 +1,113 @@
 [gd_scene format=3 uid="uid://wq2geurfw8jg"]
 
 [ext_resource type="Script" uid="uid://f7t2we8smiqm" path="res://character.gd" id="1_pjt0s"]
-[ext_resource type="Texture2D" uid="uid://cvb2sbmg5pt25" path="res://icon.svg" id="2_wa5vi"]
+[ext_resource type="Texture2D" uid="uid://8bv3mjlssq05" path="res://Red Jet V2.png" id="2_ushfy"]
+[ext_resource type="Texture2D" uid="uid://1rbc3u0aqabd" path="res://Red Jet V2 Exploding.png" id="3_nytcm"]
+[ext_resource type="Script" uid="uid://bqy4wc8gjl2i3" path="res://Scenes/character_hitbox.gd" id="4_ejsiy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owm7s"]
+atlas = ExtResource("2_ushfy")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nytcm"]
+atlas = ExtResource("2_ushfy")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejsiy"]
+atlas = ExtResource("2_ushfy")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mse5"]
+atlas = ExtResource("2_ushfy")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reotu"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5ess"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbia7"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq7hj"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iw6i"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1rcp"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_le1tg"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2daya"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvyft"]
+atlas = ExtResource("3_nytcm")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_072k1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owm7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nytcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejsiy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mse5")
+}],
+"loop": 1,
+"name": &"Red jet",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reotu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5ess")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbia7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq7hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iw6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1rcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_le1tg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2daya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvyft")
+}],
+"loop": 1,
+"name": &"explode",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y4dna"]
 radius = 78.10249
@@ -10,9 +116,14 @@ radius = 78.10249
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_pjt0s")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1855320916]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1796548773]
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("2_wa5vi")
+sprite_frames = SubResource("SpriteFrames_072k1")
+animation = &"Red jet"
+autoplay = "Red jet"
+frame_progress = 0.36857167
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1980319370]
+[node name="Character hitbox" type="CollisionShape2D" parent="." unique_id=1980319370]
+position = Vector2(102, 4)
 shape = SubResource("CircleShape2D_y4dna")
+script = ExtResource("4_ejsiy")

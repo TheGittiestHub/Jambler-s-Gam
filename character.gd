@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-const VELOCITY = 0
+const VELOCITY = 200
 var BOOST_CHARGE = 3
 var DIRECTION = ("right")
+@onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 
 
 func _process(delta: float) -> void:
@@ -15,19 +16,19 @@ func _process(delta: float) -> void:
 		velocity.x = VELOCITY
 	if Input.is_action_pressed("ui_up"):
 		if velocity.y > -300:
-			velocity.y -= 5
+			velocity.y -= VELOCITY * delta
 			DIRECTION = ("up")
 	if Input.is_action_pressed("ui_down"):
 		if velocity.y < 300:
-			velocity.y += 5
+			velocity.y += VELOCITY * delta
 			DIRECTION = ("down")
 	if Input.is_action_pressed("ui_left"):
 		if velocity.x > -300:
-			velocity.x -= 5
+			velocity.x -= VELOCITY * delta
 			DIRECTION = ("left")
 	if Input.is_action_pressed("ui_right"):
 		if velocity.x < 300:
-			velocity.x += 5
+			velocity.x += VELOCITY * delta
 			DIRECTION = ("right")
 	move_and_slide()
 func boost_charge():
@@ -45,3 +46,5 @@ func boost_charge():
 	if DIRECTION == ("up"):
 		position.y -= 10
 		print(DIRECTION)
+func Ship_explode():
+	$Sprite2D.explode
