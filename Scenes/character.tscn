@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://f7t2we8smiqm" path="res://character.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://8bv3mjlssq05" path="res://Red Jet V2.png" id="2_ushfy"]
 [ext_resource type="Texture2D" uid="uid://1rbc3u0aqabd" path="res://Red Jet V2 Exploding.png" id="3_nytcm"]
+[ext_resource type="Texture2D" uid="uid://cbgx1aec7yqsg" path="res://Red Jet V2 Flipping Over (starts right side up).png" id="4_2mse5"]
 [ext_resource type="Script" uid="uid://bqy4wc8gjl2i3" path="res://Scenes/character_hitbox.gd" id="4_ejsiy"]
+[ext_resource type="Texture2D" uid="uid://dhutnuo07g54x" path="res://Red Jet V2 Flipping Over (starts upside down).png" id="5_2mse5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owm7s"]
 atlas = ExtResource("2_ushfy")
@@ -57,6 +59,38 @@ region = Rect2(256, 512, 256, 256)
 atlas = ExtResource("3_nytcm")
 region = Rect2(512, 512, 256, 256)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dm6ib"]
+atlas = ExtResource("4_2mse5")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5mnj"]
+atlas = ExtResource("4_2mse5")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w85my"]
+atlas = ExtResource("4_2mse5")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et0tf"]
+atlas = ExtResource("4_2mse5")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgna0"]
+atlas = ExtResource("5_2mse5")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7tkn"]
+atlas = ExtResource("5_2mse5")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw3qc"]
+atlas = ExtResource("5_2mse5")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtvxd"]
+atlas = ExtResource("5_2mse5")
+region = Rect2(256, 256, 256, 256)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_072k1"]
 animations = [{
 "frames": [{
@@ -107,6 +141,40 @@ animations = [{
 "loop": 1,
 "name": &"explode",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dm6ib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5mnj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w85my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et0tf")
+}],
+"loop": 1,
+"name": &"flip(down)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgna0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7tkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw3qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtvxd")
+}],
+"loop": 1,
+"name": &"flip(up)",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y4dna"]
@@ -120,8 +188,6 @@ script = ExtResource("1_pjt0s")
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_072k1")
 animation = &"Red jet"
-autoplay = "Red jet"
-frame_progress = 0.36857167
 
 [node name="Character hitbox" type="CollisionShape2D" parent="." unique_id=1980319370]
 position = Vector2(102, 4)
