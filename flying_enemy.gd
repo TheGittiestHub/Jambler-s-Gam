@@ -15,7 +15,3 @@ func _process(delta: float) -> void:
 func _on_respawn_timer_timeout() -> void:
 	position.x = 1075
 	position.y = 64
-
-
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	$".".Ship_explosion()

@@ -26,4 +26,3 @@ shape = SubResource("CircleShape2D_y4dna")
 
 [connection signal="timeout" from="respawn timer" to="." method="_on_respawn_timer_timeout"]
 [connection signal="timeout" from="respawn timer" to="respawn timer" method="_on_timeout"]
-[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

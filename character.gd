@@ -1,14 +1,15 @@
 extends CharacterBody2D
 
 const VELOCITY = 200
-var BOOST_CHARGE = 3
+var BOOST_CHARGE = false
 var DIRECTION = ("right")
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_released("Boost"):
+		BOOST_CHARGE = false
 	if Input.is_action_pressed("Boost"):
-		BOOST_CHARGE -1
 		boost_charge()
 #Handles the physics for the character's movement
 	if Input.is_action_just_pressed("ui_accept"): 
@@ -31,7 +32,10 @@ func _process(delta: float) -> void:
 			velocity.x += VELOCITY * delta
 			DIRECTION = ("right")
 	move_and_slide()
+	if BOOST_CHARGE == false:
+		$Sprite2D.play("Red jet")
 func boost_charge():
+	BOOST_CHARGE = true
 	velocity.x = 0
 	velocity.y = 0
 	if DIRECTION == ("right"):
@@ -43,8 +47,10 @@ func boost_charge():
 	if DIRECTION == ("down"):
 		position.y += 10
 		print(DIRECTION)
+		$Sprite2D.play("flip(down)")
 	if DIRECTION == ("up"):
 		position.y -= 10
 		print(DIRECTION)
+		$Sprite2D.play("flip(up)") 
 func Ship_explode():
-	$Sprite2D.explode
+	$Sprite2D.play("explode")
