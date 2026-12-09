@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cbgx1aec7yqsg" path="res://Red Jet V2 Flipping Over (starts right side up).png" id="4_2mse5"]
 [ext_resource type="Script" uid="uid://bqy4wc8gjl2i3" path="res://Scenes/character_hitbox.gd" id="4_ejsiy"]
 [ext_resource type="Texture2D" uid="uid://dhutnuo07g54x" path="res://Red Jet V2 Flipping Over (starts upside down).png" id="5_2mse5"]
+[ext_resource type="Script" uid="uid://c87g2xlt32ei0" path="res://Scenes/timer.gd" id="7_reotu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owm7s"]
 atlas = ExtResource("2_ushfy")
@@ -188,8 +189,16 @@ script = ExtResource("1_pjt0s")
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_072k1")
 animation = &"Red jet"
+autoplay = "Red jet"
+frame_progress = 0.7307487
 
 [node name="Character hitbox" type="CollisionShape2D" parent="." unique_id=1980319370]
 position = Vector2(102, 4)
 shape = SubResource("CircleShape2D_y4dna")
 script = ExtResource("4_ejsiy")
+
+[node name="Timer" type="Timer" parent="." unique_id=42139798]
+wait_time = 0.5
+script = ExtResource("7_reotu")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
