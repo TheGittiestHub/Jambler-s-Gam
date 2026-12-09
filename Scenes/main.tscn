@@ -2,14 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://wq2geurfw8jg" path="res://Scenes/character.tscn" id="1_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bb1r211o5brvr" path="res://Scenes/flying_enemy.tscn" id="2_kln2b"]
+[ext_resource type="PackedScene" uid="uid://othctfstp03l" path="res://area_2d.tscn" id="3_kln2b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ljr63"]
+radius = 32.06244
 
 [node name="Main" type="Node2D" unique_id=1750455012]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=893856236]
+position = Vector2(574, 323)
 
 [node name="Character" parent="." unique_id=1437949332 instance=ExtResource("1_idj7w")]
 position = Vector2(126, 89)
 
 [node name="Flying enemy" parent="." unique_id=1875680491 instance=ExtResource("2_kln2b")]
-position = Vector2(1074, 79)
+position = Vector2(1069, 74)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=893856236]
-position = Vector2(574, 323)
+[node name="ENEMY_HIT_BOX" parent="Flying enemy" unique_id=243188047 instance=ExtResource("3_kln2b")]
+position = Vector2(-2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flying enemy/ENEMY_HIT_BOX" unique_id=1315106103]
+shape = SubResource("CircleShape2D_ljr63")
