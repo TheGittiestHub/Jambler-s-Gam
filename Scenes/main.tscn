@@ -10,6 +10,3 @@ position = Vector2(126, 89)
 
 [node name="Flying enemy" parent="." unique_id=1875680491 instance=ExtResource("2_kln2b")]
 position = Vector2(1074, 79)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=893856236]
-position = Vector2(574, 323)

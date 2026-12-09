@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b67pyjaxngq5u"]
+
+[sub_resource type="GDScript" id="GDScript_yeia5"]
+resource_name = "Player_Director.gd"
+script/source = "extends CharacterBody2D
+
+var key21 = false
+var key41 = false
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"2.1\"):
+		key21 = true
+		$\"../Player One\".Key2 = true
+	if Input.is_action_just_released(\"2.1\"):
+		key21 = false
+		$\"../Player One\".Key2 = false
+	if Input.is_action_just_pressed(\"4.1\"):
+		key41 = true
+		$\"../Player One\".Key4 = true
+	if Input.is_action_just_released(\"4.1\"):
+		key41 = false
+		$\"../Player One\".Key4 = false
+	
+"
+
+[node name="PlayerDirector" type="CharacterBody2D" unique_id=1540378447]
+script = SubResource("GDScript_yeia5")
