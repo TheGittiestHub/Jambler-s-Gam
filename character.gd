@@ -33,8 +33,9 @@ func boost_charge():
 	velocity.y = 0
 	$Timer.oneshot()
 	if DIRECTION == ("right"):
-		velocity.x = 400
+		velocity.x = 550
 		print(DIRECTION)
+		$Sprite2D.play("drill")
 	if DIRECTION == ("left"):
 		velocity.x = -400
 		print(DIRECTION)

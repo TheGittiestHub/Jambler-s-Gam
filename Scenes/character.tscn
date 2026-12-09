@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://f7t2we8smiqm" path="res://character.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://8bv3mjlssq05" path="res://Red Jet V2.png" id="2_ushfy"]
+[ext_resource type="Texture2D" uid="uid://lndil2xs5ro4" path="res://Red Jet V2 Drilling Barrel Roll V2.png" id="3_a5ess"]
 [ext_resource type="Texture2D" uid="uid://1rbc3u0aqabd" path="res://Red Jet V2 Exploding.png" id="3_nytcm"]
 [ext_resource type="Texture2D" uid="uid://cbgx1aec7yqsg" path="res://Red Jet V2 Flipping Over (starts right side up).png" id="4_2mse5"]
 [ext_resource type="Script" uid="uid://bqy4wc8gjl2i3" path="res://Scenes/character_hitbox.gd" id="4_ejsiy"]
@@ -23,6 +24,30 @@ region = Rect2(0, 256, 256, 256)
 [sub_resource type="AtlasTexture" id="AtlasTexture_2mse5"]
 atlas = ExtResource("2_ushfy")
 region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g2gg"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kq8q"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px0br"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wngn"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8iu2w"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vl1po"]
+atlas = ExtResource("3_a5ess")
+region = Rect2(256, 512, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_reotu"]
 atlas = ExtResource("3_nytcm")
@@ -113,6 +138,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1g2gg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kq8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px0br")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wngn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8iu2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vl1po")
+}],
+"loop": 1,
+"name": &"drill",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_reotu")
 }, {
 "duration": 1.0,
@@ -188,9 +236,9 @@ script = ExtResource("1_pjt0s")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1796548773]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_072k1")
-animation = &"Red jet"
+animation = &"drill"
 autoplay = "Red jet"
-frame_progress = 0.4848121
+frame_progress = 0.76295775
 
 [node name="Character hitbox" type="CollisionShape2D" parent="." unique_id=1980319370]
 position = Vector2(102, 4)
