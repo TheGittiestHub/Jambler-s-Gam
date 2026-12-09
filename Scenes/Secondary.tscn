@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dlgi40864bsyg"]
+
+[ext_resource type="PackedScene" uid="uid://b67pyjaxngq5u" path="res://Scenes/Player Director.tscn" id="1_liii1"]
+[ext_resource type="PackedScene" uid="uid://doe2qmgn5w2so" path="res://Scenes/Test Character.tscn" id="2_oo22q"]
+[ext_resource type="Texture2D" uid="uid://cvb2sbmg5pt25" path="res://icon.svg" id="3_3ijmr"]
+
+[node name="Secondary" type="Node2D" unique_id=888920869]
+
+[node name="PlayerDirector" parent="." unique_id=1540378447 instance=ExtResource("1_liii1")]
+
+[node name="Player One" parent="." unique_id=874708647 instance=ExtResource("2_oo22q")]
+z_index = 10
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=257990020]
+position = Vector2(53.999756, -547)
+scale = Vector2(107.22265, 82.84766)
+texture = ExtResource("3_3ijmr")

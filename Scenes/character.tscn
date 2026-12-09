@@ -179,7 +179,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y4dna"]
-radius = 78.10249
+radius = 73.756355
 
 [node name="Character" type="CharacterBody2D" unique_id=1437949332]
 scale = Vector2(0.5, 0.5)
@@ -190,7 +190,7 @@ scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_072k1")
 animation = &"Red jet"
 autoplay = "Red jet"
-frame_progress = 0.7307487
+frame_progress = 0.4848121
 
 [node name="Character hitbox" type="CollisionShape2D" parent="." unique_id=1980319370]
 position = Vector2(102, 4)

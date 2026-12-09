@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://othctfstp03l"]
+
+[ext_resource type="Script" uid="uid://6do5svqv7jd3" path="res://area_2d.gd" id="1_gf172"]
+
+[node name="ENEMY_HIT_BOX" type="Area2D" unique_id=243188047]
+script = ExtResource("1_gf172")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

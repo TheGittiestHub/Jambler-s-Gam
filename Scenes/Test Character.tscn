@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://doe2qmgn5w2so"]
+
+[ext_resource type="Script" uid="uid://pwmiqvcple3v" path="res://Scenes/test_character.gd" id="1_flki8"]
+[ext_resource type="Texture2D" uid="uid://8bv3mjlssq05" path="res://Red Jet V2.png" id="1_ji7wy"]
+[ext_resource type="Texture2D" uid="uid://cib2dv1tvg4uv" path="res://Red Jet V2 (glide).png" id="3_8pbjp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flki8"]
+atlas = ExtResource("1_ji7wy")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pbjp"]
+atlas = ExtResource("1_ji7wy")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hfky"]
+atlas = ExtResource("1_ji7wy")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwqdv"]
+atlas = ExtResource("1_ji7wy")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v1ed"]
+atlas = ExtResource("3_8pbjp")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgqib"]
+atlas = ExtResource("3_8pbjp")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywn2t"]
+atlas = ExtResource("3_8pbjp")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk8k4"]
+atlas = ExtResource("3_8pbjp")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_78eou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flki8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pbjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hfky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwqdv")
+}],
+"loop": 1,
+"name": &"Boosting",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v1ed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgqib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywn2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fk8k4")
+}],
+"loop": 1,
+"name": &"Gliding",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7dqv"]
+size = Vector2(159, 17)
+
+[node name="Player One" type="CharacterBody2D" unique_id=874708647]
+script = ExtResource("1_flki8")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1143482802]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Visuals" type="AnimatedSprite2D" parent="." unique_id=7704359]
+sprite_frames = SubResource("SpriteFrames_78eou")
+animation = &"Gliding"
+autoplay = "Gliding"
+frame_progress = 0.54596937
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1240886641]
+shape = SubResource("RectangleShape2D_r7dqv")
