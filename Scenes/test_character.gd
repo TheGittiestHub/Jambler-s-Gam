@@ -50,7 +50,8 @@ func _process(delta: float) -> void:
 		elif Key2 == true and Key4 == false and CanTp == true and Key3 == false and Key1 == false:
 			TiltUp()
 			
-				
+		elif DrillRolling == true:
+			$Visuals.play("Drill Roll")
 		elif Key4 == true and Key2 == false and CanTp == true and Key3 == false and Key1 == false:
 			TiltDown()
 		elif Spinning == true:
@@ -62,12 +63,12 @@ func _process(delta: float) -> void:
 
 func Teleport():
 	if Key3 == true and Key1 == false and Key2 == false and Key4 == false:
-		if CanTp == true and Spinning == false:
+		if CanTp == true and Spinning == false and DrillRolling == false:
 			SPEED = 300
 			Boost = 0
 			CanTp = false
 			await get_tree().create_timer(0.5).timeout
-			if Spinning == false:
+			if Spinning == false and DrillRolling == false:
 				position = TeleportLocation
 				await get_tree().create_timer(0.75).timeout
 				CanTp = true
@@ -76,11 +77,13 @@ func Teleport():
 		
 func DrillRoll():
 	if DrillRolling == false:
+		CanTp = true
 		$Visuals.play("Drill Roll")
 		DrillRolling = true
 		SPEED += 800
 		Boost += 10
 		await get_tree().create_timer(0.9).timeout
+		CanTp = true
 		SPEED -= 800
 		DrillRolling = false
 		$Visuals.play("Gliding")
