@@ -6,6 +6,8 @@ script/source = "extends CharacterBody2D
 
 var key21 = false
 var key41 = false
+var key31 = false
+var key11 = false
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(\"2.1\"):
@@ -20,6 +22,20 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_released(\"4.1\"):
 		key41 = false
 		$\"../Player One\".Key4 = false
+	if Input.is_action_just_pressed(\"3.1\"):
+		key31 = true
+		$\"../Player One\".Key3 = true
+	if Input.is_action_just_released(\"3.1\"):
+		key31 = false
+		$\"../Player One\".Key3 = false
+	if Input.is_action_just_pressed(\"1.1\"):
+		$\"../Player One\".Emerging()
+		key11 = true
+		$\"../Player One\".Key1 = true
+	if Input.is_action_just_released(\"1.1\"):
+		$\"../Player One\".Retracting()
+		key11 = false
+		$\"../Player One\".Key1 = false
 	
 "
 
