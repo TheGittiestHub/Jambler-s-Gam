@@ -101,6 +101,7 @@ func _on_collider_body_entered(body: Node2D) -> void:
 func Emerging():
 	if Key2 == false and Key3 == false and Key4 == false:
 		GunEmerging = true
+		SPEED -= 50
 		$Visuals.play("Gun Emerging")
 		await get_tree().create_timer(0.25).timeout
 		GunEmerging = false
