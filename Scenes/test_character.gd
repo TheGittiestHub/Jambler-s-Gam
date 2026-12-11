@@ -80,12 +80,14 @@ func DrillRoll():
 		CanTp = true
 		$Visuals.play("Drill Roll")
 		DrillRolling = true
+		$"Collector/Collector Shape".set_deferred("disabled", false)
 		SPEED += 800
 		Boost += 10
 		await get_tree().create_timer(0.9).timeout
 		CanTp = true
 		SPEED -= 800
 		DrillRolling = false
+		$"Collector/Collector Shape".set_deferred("disabled", true)
 		$Visuals.play("Gliding")
 
 
@@ -101,6 +103,7 @@ func _on_collider_body_entered(body: Node2D) -> void:
 func Emerging():
 	if Key2 == false and Key3 == false and Key4 == false:
 		GunEmerging = true
+		$"Gun Bullets/Gun Bullets Shape".set_deferred("disabled", false)
 		SPEED -= 50
 		$Visuals.play("Gun Emerging")
 		await get_tree().create_timer(0.25).timeout
@@ -114,6 +117,7 @@ func Retracting():
 		$Visuals.play("Gun Retracting")
 		await get_tree().create_timer(0.2).timeout
 		GunRetracting = false
+		$"Gun Bullets/Gun Bullets Shape".set_deferred("disabled", true)
 		Shooting = false
 		
 func TiltUp():
@@ -146,14 +150,16 @@ func Spin():
 		CanTp = true
 		if Spinning == false:
 			$Visuals.play("Saw Spin")
+			$"Collector/Collector Shape".set_deferred("disabled", false)
 			Spinning = true
 			await get_tree().create_timer(0.9).timeout
 			Spinning = false
 			CanTp = true
 			$Visuals.play("Gliding")
+			$"Collector/Collector Shape".set_deferred("disabled", true)
 			
 
 
 
 func _on_collector_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	pass

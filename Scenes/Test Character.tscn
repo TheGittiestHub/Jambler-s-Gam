@@ -616,6 +616,9 @@ size = Vector2(159, 17)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7dqv"]
 size = Vector2(361, 192)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78eou"]
+size = Vector2(1163, 89)
+
 [node name="Player One" type="CharacterBody2D" unique_id=874708647]
 script = ExtResource("1_flki8")
 
@@ -626,7 +629,7 @@ zoom = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_78eou")
 animation = &"Gun Firing"
 autoplay = "Gliding"
-frame_progress = 0.86204463
+frame_progress = 0.49476096
 
 [node name="Collider" type="Area2D" parent="." unique_id=351559732]
 
@@ -634,12 +637,18 @@ frame_progress = 0.86204463
 shape = SubResource("RectangleShape2D_8pbjp")
 
 [node name="Collector" type="Area2D" parent="." unique_id=2131658733]
-collision_layer = 2
-collision_mask = 2
 
 [node name="Collector Shape" type="CollisionShape2D" parent="Collector" unique_id=715013390]
 position = Vector2(13.5, 0)
 shape = SubResource("RectangleShape2D_r7dqv")
+disabled = true
+
+[node name="Gun Bullets" type="Area2D" parent="." unique_id=1734987993]
+
+[node name="Gun Bullets Shape" type="CollisionShape2D" parent="Gun Bullets" unique_id=23177996]
+position = Vector2(568.5, 14.5)
+shape = SubResource("RectangleShape2D_78eou")
+disabled = true
 
 [connection signal="body_entered" from="Collider" to="." method="_on_collider_body_entered"]
 [connection signal="body_entered" from="Collector" to="." method="_on_collector_body_entered"]
