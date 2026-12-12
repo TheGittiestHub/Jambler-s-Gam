@@ -8,7 +8,8 @@
 
 [node name="TileMapLayer" parent="." unique_id=1839206021 instance=ExtResource("3_cab3a")]
 
-[node name="Player Two" parent="." unique_id=874708647 instance=ExtResource("4_byb1f")]
+[node name="Player One" parent="." unique_id=874708647 instance=ExtResource("4_byb1f")]
 z_index = 11
 
 [node name="PlayerDirector" parent="." unique_id=1540378447 instance=ExtResource("2_7qc5e")]
+Player2 = false

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://deegx3cpw8byp"
+path="res://.godot/imported/Jambler's Audio.wav-d705160977262d297c120906412551bb.sample"
+
+[deps]
+
+source_file="res://Scenes/Jambler's Audio.wav"
+dest_files=["res://.godot/imported/Jambler's Audio.wav-d705160977262d297c120906412551bb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

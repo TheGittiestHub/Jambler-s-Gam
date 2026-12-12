@@ -5,22 +5,25 @@ resource_name = "TeleportPoint4"
 script/source = "extends Node2D
 @export var PointNumber = int(0)
 var Visited = false
+@export var Xsize = 300
+@export var Ysize = 300
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	
 func _process(delta: float) -> void:
 	if PointNumber == $\"../Player Four\".TeleportPoint:
 		$\"../Player Four\".TeleportLocation = global_position
-		if $\"../Player Four\".position.x <= position.x + 100 and $\"../Player Four\".position.x >= position.x - 100:
-			if $\"../Player Four\".position.y <= position.y + 100 and $\"../Player Four\".position.y >= position.y - 100:
+	
+	if $\"../Player Four\".position.x <= global_position.x + Xsize and $\"../Player Four\".position.x >= global_position.x - Xsize:
+		if $\"../Player Four\".position.y <= global_position.y + Ysize and $\"../Player Four\".position.y >= global_position.y - Ysize:
+			if Visited == false:
 				if $\"../Player Four\".Visited == PointNumber - 1:
-					$\"../Player Four\".Visited += 1
-					$\"../Player Four\".TeleportPoint += 1
+						$\"../Player Four\".Visited += 1
+						$\"../Player Four\".TeleportPoint += 1
+						Visited = true
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7dqv"]

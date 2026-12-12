@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bxlnhf2kwk63c" path="res://Red Jet V2 Gun Out V4 (glide).png" id="10_5krut"]
 [ext_resource type="Texture2D" uid="uid://cxw5a3s5jip2d" path="res://Red Jet V2 Shuriken Spin V2.png" id="11_tb1h1"]
 [ext_resource type="Texture2D" uid="uid://dpk3tdd77cbdd" path="res://Red Jet V2 Teleport.png" id="12_fk4ae"]
+[ext_resource type="PackedScene" uid="uid://b7fl58glnoa6e" path="res://Scenes/audio_stream_player_2d.tscn" id="12_iewne"]
 
 [sub_resource type="GDScript" id="GDScript_w6ods"]
 resource_name = "SideCharacter"
@@ -790,7 +791,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pbjp"]
-size = Vector2(159, 17)
+size = Vector2(79.5, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7dqv"]
 size = Vector2(361, 192)
@@ -809,6 +810,7 @@ autoplay = "Gliding"
 [node name="Collider" type="Area2D" parent="." unique_id=351559732]
 
 [node name="Collider Shape" type="CollisionShape2D" parent="Collider" unique_id=1954863115]
+position = Vector2(39.75, 0)
 shape = SubResource("RectangleShape2D_8pbjp")
 
 [node name="Collector" type="Area2D" parent="." unique_id=2131658733]
@@ -827,6 +829,9 @@ disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=141069638]
 zoom = Vector2(0.5, 0.5)
+
+[node name="AudioStreamPlayer2D" parent="." unique_id=1877965689 instance=ExtResource("12_iewne")]
+position = Vector2(13.5, 0)
 
 [connection signal="body_entered" from="Collider" to="." method="_on_collider_body_entered"]
 [connection signal="body_entered" from="Collector" to="." method="_on_collector_body_entered"]

@@ -18,6 +18,7 @@ var CanTp = true
 var Shooting = false
 var GunEmerging = false
 var GunRetracting = false
+var Exploded = false
 
 #_process starts
 func _process(delta: float) -> void:
@@ -98,7 +99,9 @@ func _on_collider_body_entered(body: Node2D) -> void:
 	Exploding = true
 	$Visuals.play("Explode")
 	await get_tree().create_timer(1.125).timeout
-	get_tree().reload_current_scene()
+	Exploded = true
+	
+
 	
 func Emerging():
 	if Key2 == false and Key3 == false and Key4 == false:

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://db207h3ukns3b"]
+
+[ext_resource type="PackedScene" uid="uid://d3he27sbtue8n" path="res://Scenes/Menu.tscn" id="1_jdenk"]
+
+[sub_resource type="GDScript" id="GDScript_tbyd2"]
+resource_name = "Overlord"
+script/source = "extends Node
+var Tutorialing = false
+var Tutorial = preload(\"res://Scenes/Tutorial.tscn\").instantiate()
+#var Menu = preload(\"res://Scenes/Menu.tscn\").instantiate()
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Tutorialing == true:
+		#get_tree().root.remove_child(Menu)
+		get_tree().root.add_child(Tutorial)
+		Tutorialing = false
+"
+
+[node name="Overlord" type="Node" unique_id=180341646]
+script = SubResource("GDScript_tbyd2")
+
+[node name="Menu" parent="." unique_id=887799236 instance=ExtResource("1_jdenk")]

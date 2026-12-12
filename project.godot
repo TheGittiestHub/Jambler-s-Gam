@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Jambler-s-Gam"
-run/main_scene="uid://cqvd3fj1k7dvx"
+run/main_scene="uid://db207h3ukns3b"
 config/features=PackedStringArray("4.7")
 
 [display]
