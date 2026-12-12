@@ -3,39 +3,143 @@
 [sub_resource type="GDScript" id="GDScript_yeia5"]
 resource_name = "Player_Director.gd"
 script/source = "extends CharacterBody2D
+@export var Player1 = true
+@export var Player2 = true
+@export var Player3 = false
+@export var Player4 = false
 
 var key21 = false
 var key41 = false
 var key31 = false
 var key11 = false
+var key22 = false
+var key42 = false
+var key32 = false
+var key12 = false
+var key23 = false
+var key43 = false
+var key33 = false
+var key13 = false
+var key24 = false
+var key44 = false
+var key34 = false
+var key14 = false
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed(\"2.1\"):
-		key21 = true
-		$\"../Player One\".Key2 = true
-	if Input.is_action_just_released(\"2.1\"):
-		key21 = false
-		$\"../Player One\".Key2 = false
-	if Input.is_action_just_pressed(\"4.1\"):
-		key41 = true
-		$\"../Player One\".Key4 = true
-	if Input.is_action_just_released(\"4.1\"):
-		key41 = false
-		$\"../Player One\".Key4 = false
-	if Input.is_action_just_pressed(\"3.1\"):
-		key31 = true
-		$\"../Player One\".Key3 = true
-	if Input.is_action_just_released(\"3.1\"):
-		key31 = false
-		$\"../Player One\".Key3 = false
-	if Input.is_action_just_pressed(\"1.1\"):
-		$\"../Player One\".Emerging()
-		key11 = true
-		$\"../Player One\".Key1 = true
-	if Input.is_action_just_released(\"1.1\"):
-		$\"../Player One\".Retracting()
-		key11 = false
-		$\"../Player One\".Key1 = false
+	if Player1 == true:
+		if Input.is_action_just_pressed(\"2.1\"):
+			key21 = true
+			$\"../Player One\".Key2 = true
+		if Input.is_action_just_released(\"2.1\"):
+			key21 = false
+			$\"../Player One\".Key2 = false
+		if Input.is_action_just_pressed(\"4.1\"):
+			key41 = true
+			$\"../Player One\".Key4 = true
+		if Input.is_action_just_released(\"4.1\"):
+			key41 = false
+			$\"../Player One\".Key4 = false
+		if Input.is_action_just_pressed(\"3.1\"):
+			key31 = true
+			$\"../Player One\".Key3 = true
+		if Input.is_action_just_released(\"3.1\"):
+			key31 = false
+			$\"../Player One\".Key3 = false
+		if Input.is_action_just_pressed(\"1.1\"):
+			$\"../Player One\".Emerging()
+			key11 = true
+			$\"../Player One\".Key1 = true
+		if Input.is_action_just_released(\"1.1\"):
+			$\"../Player One\".Retracting()
+			key11 = false
+			$\"../Player One\".Key1 = false
+
+	if Player2 == true:
+
+		if Input.is_action_just_pressed(\"2.2\"):
+			key22 = true
+			$\"../Player Two\".Key2 = true
+		if Input.is_action_just_released(\"2.2\"):
+			key22 = false
+			$\"../Player Two\".Key2 = false
+		if Input.is_action_just_pressed(\"4.2\"):
+			key42 = true
+			$\"../Player Two\".Key4 = true
+		if Input.is_action_just_released(\"4.2\"):
+			key42 = false
+			$\"../Player Two\".Key4 = false
+		if Input.is_action_just_pressed(\"3.2\"):
+			key32 = true
+			$\"../Player Two\".Key3 = true
+		if Input.is_action_just_released(\"3.2\"):
+			key32 = false
+			$\"../Player Two\".Key3 = false
+		if Input.is_action_just_pressed(\"1.2\"):
+			$\"../Player Two\".Emerging()
+			key12 = true
+			$\"../Player Two\".Key1 = true
+		if Input.is_action_just_released(\"1.2\"):
+			$\"../Player Two\".Retracting()
+			key12 = false
+			$\"../Player Two\".Key1 = false
+			
+	if Player3 == true:
+		
+		if Input.is_action_just_pressed(\"2.3\"):
+			key23 = true
+			$\"../Player Three\".Key2 = true
+		if Input.is_action_just_released(\"2.3\"):
+			key23 = false
+			$\"../Player Three\".Key2 = false
+		if Input.is_action_just_pressed(\"4.3\"):
+			key43 = true
+			$\"../Player Three\".Key4 = true
+		if Input.is_action_just_released(\"4.3\"):
+			key43 = false
+			$\"../Player Three\".Key4 = false
+		if Input.is_action_just_pressed(\"3.3\"):
+			key33 = true
+			$\"../Player Three\".Key3 = true
+		if Input.is_action_just_released(\"3.3\"):
+			key33 = false
+			$\"../Player Three\".Key3 = false
+		if Input.is_action_just_pressed(\"1.3\"):
+			$\"../Player Three\".Emerging()
+			key13 = true
+			$\"../Player Three\".Key1 = true
+		if Input.is_action_just_released(\"1.3\"):
+			$\"../Player Three\".Retracting()
+			key13 = false
+			$\"../Player Three\".Key1 = false
+			
+	if Player4 == true:
+		
+		if Input.is_action_just_pressed(\"2.4\"):
+			key24 = true
+			$\"../Player Four\".Key2 = true
+		if Input.is_action_just_released(\"2.4\"):
+			key24 = false
+			$\"../Player Four\".Key2 = false
+		if Input.is_action_just_pressed(\"4.4\"):
+			key44 = true
+			$\"../Player Four\".Key4 = true
+		if Input.is_action_just_released(\"4.4\"):
+			key44 = false
+			$\"../Player Four\".Key4 = false
+		if Input.is_action_just_pressed(\"3.4\"):
+			key34 = true
+			$\"../Player Four\".Key3 = true
+		if Input.is_action_just_released(\"3.4\"):
+			key34 = false
+			$\"../Player Four\".Key3 = false
+		if Input.is_action_just_pressed(\"1.4\"):
+			$\"../Player Four\".Emerging()
+			key14 = true
+			$\"../Player Four\".Key1 = true
+		if Input.is_action_just_released(\"1.4\"):
+			$\"../Player Four\".Retracting()
+			key14 = false
+			$\"../Player Four\".Key1 = false
 	
 "
 

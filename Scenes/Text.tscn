@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cfdprsv7wvren"]
 
-[ext_resource type="Texture2D" path="res://Pixels for Text Box-1.png.png" id="1_aymh6"]
-[ext_resource type="Texture2D" path="res://Black Pixel Font-1.png.png" id="2_d6uxq"]
+[ext_resource type="Texture2D" uid="uid://ny3rrcyks85a" path="res://Pixels for Text Box-1.png.png" id="1_aymh6"]
+[ext_resource type="Texture2D" uid="uid://cv2mqy1m6x1wr" path="res://Black Pixel Font-1.png.png" id="2_d6uxq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mqm4i"]
 texture = ExtResource("1_aymh6")

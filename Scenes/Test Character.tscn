@@ -622,9 +622,6 @@ size = Vector2(1163, 89)
 [node name="Player One" type="CharacterBody2D" unique_id=874708647]
 script = ExtResource("1_flki8")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=1143482802]
-zoom = Vector2(0.5, 0.5)
-
 [node name="Visuals" type="AnimatedSprite2D" parent="." unique_id=7704359]
 sprite_frames = SubResource("SpriteFrames_78eou")
 animation = &"Gun Firing"
@@ -649,6 +646,9 @@ disabled = true
 position = Vector2(568.5, 14.5)
 shape = SubResource("RectangleShape2D_78eou")
 disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=141069638]
+zoom = Vector2(0.5, 0.5)
 
 [connection signal="body_entered" from="Collider" to="." method="_on_collider_body_entered"]
 [connection signal="body_entered" from="Collector" to="." method="_on_collector_body_entered"]

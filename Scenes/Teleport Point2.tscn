@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bxng4a760hwxp"]
+
+[sub_resource type="GDScript" id="GDScript_8auae"]
+resource_name = "TeleportPoint2.gd"
+script/source = "extends Node2D
+@export var PointNumber = int(0)
+var Visited = false
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if PointNumber == $\"../Player Two\".TeleportPoint:
+		$\"../Player Two\".TeleportLocation = global_position
+		if $\"../Player Two\".position.x <= position.x + 100 and $\"../Player Two\".position.x >= position.x - 100:
+			if $\"../Player Two\".position.y <= position.y + 100 and $\"../Player Two\".position.y >= position.y - 100:
+				if $\"../Player Two\".Visited == PointNumber - 1:
+					$\"../Player Two\".Visited += 1
+					$\"../Player Two\".TeleportPoint += 1
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7dqv"]
+size = Vector2(46, 243)
+
+[node name="TeleportPoint" type="Node2D" unique_id=414655556]
+script = SubResource("GDScript_8auae")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=624052257]
+editor_description = "Place these at each key teleporting location"
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=369375298]
+position = Vector2(-13, 1.5)
+shape = SubResource("RectangleShape2D_r7dqv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

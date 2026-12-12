@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dsfnfp6f38pdf"]
+
+[ext_resource type="PackedScene" uid="uid://doe2qmgn5w2so" path="res://Scenes/Test Character.tscn" id="1_1gnc0"]
+[ext_resource type="PackedScene" uid="uid://b67pyjaxngq5u" path="res://Scenes/Player Director.tscn" id="2_4l73d"]
+[ext_resource type="PackedScene" uid="uid://c28h6xl6238bv" path="res://Scenes/tile_map_layer.tscn" id="3_5jc0i"]
+[ext_resource type="PackedScene" uid="uid://bmd55y1aj6j8e" path="res://Scenes/Test Character2.tscn" id="4_lgtqo"]
+
+[node name="Level11" type="Node2D" unique_id=1680128136]
+
+[node name="Player One" parent="." unique_id=874708647 instance=ExtResource("1_1gnc0")]
+z_index = 11
+position = Vector2(-25, 150)
+
+[node name="Camera2D" parent="Player One" index="4" unique_id=141069638]
+enabled = false
+
+[node name="PlayerDirector" parent="." unique_id=1540378447 instance=ExtResource("2_4l73d")]
+
+[node name="TileMapLayer" parent="." unique_id=1839206021 instance=ExtResource("3_5jc0i")]
+
+[node name="Player Two" parent="." unique_id=409621368 instance=ExtResource("4_lgtqo")]
+z_index = 11
+position = Vector2(0, -200)
+
+[editable path="Player One"]

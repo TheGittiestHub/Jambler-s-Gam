@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c67x5m4jb3k0c"]
+
+[ext_resource type="PackedScene" uid="uid://b67pyjaxngq5u" path="res://Scenes/Player Director.tscn" id="2_7qc5e"]
+[ext_resource type="PackedScene" uid="uid://c28h6xl6238bv" path="res://Scenes/tile_map_layer.tscn" id="3_cab3a"]
+[ext_resource type="PackedScene" uid="uid://bmd55y1aj6j8e" path="res://Scenes/Test Character2.tscn" id="4_byb1f"]
+
+[node name="Level11" type="Node2D" unique_id=1680128136]
+
+[node name="TileMapLayer" parent="." unique_id=1839206021 instance=ExtResource("3_cab3a")]
+
+[node name="Player Two" parent="." unique_id=874708647 instance=ExtResource("4_byb1f")]
+z_index = 11
+
+[node name="PlayerDirector" parent="." unique_id=1540378447 instance=ExtResource("2_7qc5e")]
