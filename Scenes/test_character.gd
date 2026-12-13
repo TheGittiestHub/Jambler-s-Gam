@@ -100,6 +100,7 @@ func _on_collider_body_entered(body: Node2D) -> void:
 	$Visuals.play("Explode")
 	await get_tree().create_timer(1.125).timeout
 	Exploded = true
+	$"../..".Died = true
 	
 
 	

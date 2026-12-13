@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://b67pyjaxngq5u"]
 
+[ext_resource type="PackedScene" uid="uid://brhnp4ssajtmy" path="res://Scenes/audio_stream_player_INGAME.tscn" id="1_cbkiu"]
+[ext_resource type="AudioStream" uid="uid://d4imr1ioh2uc4" path="res://Scenes/Title_screen.wav" id="2_jbicb"]
+
 [sub_resource type="GDScript" id="GDScript_yeia5"]
 resource_name = "Player_Director.gd"
 script/source = "extends CharacterBody2D
@@ -145,3 +148,8 @@ func _process(delta: float) -> void:
 
 [node name="PlayerDirector" type="CharacterBody2D" unique_id=1540378447]
 script = SubResource("GDScript_yeia5")
+
+[node name="AudioStreamPlayer2D" parent="." unique_id=1877965689 instance=ExtResource("1_cbkiu")]
+stream = ExtResource("2_jbicb")
+volume_db = 0.0
+max_distance = 20000000.0

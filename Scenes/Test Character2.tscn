@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://bxlnhf2kwk63c" path="res://Red Jet V2 Gun Out V4 (glide).png" id="10_5krut"]
 [ext_resource type="Texture2D" uid="uid://cxw5a3s5jip2d" path="res://Red Jet V2 Shuriken Spin V2.png" id="11_tb1h1"]
 [ext_resource type="Texture2D" uid="uid://dpk3tdd77cbdd" path="res://Red Jet V2 Teleport.png" id="12_fk4ae"]
-[ext_resource type="PackedScene" uid="uid://b7fl58glnoa6e" path="res://Scenes/audio_stream_player_2d.tscn" id="12_iewne"]
 
 [sub_resource type="GDScript" id="GDScript_w6ods"]
 resource_name = "SideCharacter"
@@ -35,6 +34,7 @@ var CanTp = true
 var Shooting = false
 var GunEmerging = false
 var GunRetracting = false
+var Exploded = false
 @export var PlayerNumber = 2
 
 #_process starts
@@ -116,17 +116,9 @@ func _on_collider_body_entered(body: Node2D) -> void:
 	Exploding = true
 	$Visuals.play(\"Explode\")
 	await get_tree().create_timer(1.125).timeout
-	$\"../../../../..\".Restart = true
+	Exploded = true
+	$\"../../../../../..\".Died = true
 	position *= 99
-	$Visuals.set_deferred(\"visible\", false)
-	if PlayerNumber == 1:
-		$\"../PlayerDirector\".Player1 = false
-	elif PlayerNumber == 2:
-		$\"../PlayerDirector\".Player1 = false
-	elif PlayerNumber == 3:
-		$\"../PlayerDirector\".Player3 = false
-	elif PlayerNumber == 4:
-		$\"../PlayerDirector\".Player4 = false
 	
 func Emerging():
 	if Key2 == false and Key3 == false and Key4 == false:
@@ -829,9 +821,6 @@ disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=141069638]
 zoom = Vector2(0.5, 0.5)
-
-[node name="AudioStreamPlayer2D" parent="." unique_id=1877965689 instance=ExtResource("12_iewne")]
-position = Vector2(13.5, 0)
 
 [connection signal="body_entered" from="Collider" to="." method="_on_collider_body_entered"]
 [connection signal="body_entered" from="Collector" to="." method="_on_collector_body_entered"]
