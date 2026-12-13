@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bt1n4cwp6kesv"]
+
+[ext_resource type="PackedScene" uid="uid://cr717glhhpvom" path="res://Scenes/Level1-3.tscn" id="1_g1ol7"]
+
+[sub_resource type="GDScript" id="GDScript_balkl"]
+resource_name = "Viewport"
+script/source = "extends Node
+var Restart = false
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Restart == true:
+		get_tree().reload_current_scene()
+"
+
+[node name="Viewport" type="Node" unique_id=1809295791]
+script = SubResource("GDScript_balkl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2006346085]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=778024919]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer" unique_id=903372292]
+handle_input_locally = false
+size = Vector2i(432, 648)
+render_target_update_mode = 4
+
+[node name="Level11" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=1680128136 instance=ExtResource("1_g1ol7")]
+
+[node name="Camera2D" parent="HBoxContainer/SubViewportContainer/SubViewport/Level11/Player Two" parent_id_path=PackedInt32Array(1680128136, 409621368) index="4" unique_id=141069638]
+enabled = false
+
+[node name="Camera2D" parent="HBoxContainer/SubViewportContainer/SubViewport/Level11/Player Three" parent_id_path=PackedInt32Array(1680128136, 874708647) index="4" unique_id=141069638]
+enabled = false
+
+[node name="SubViewportContainer3" type="SubViewportContainer" parent="HBoxContainer" unique_id=1344604376]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer3" unique_id=1958803192]
+handle_input_locally = false
+size = Vector2i(432, 648)
+render_target_update_mode = 4
+
+[node name="Level11" parent="HBoxContainer/SubViewportContainer3/SubViewport" unique_id=400320783 instance=ExtResource("1_g1ol7")]
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="HBoxContainer" unique_id=350467696]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer2" unique_id=10483832]
+handle_input_locally = false
+size = Vector2i(432, 648)
+render_target_update_mode = 4
+
+[node name="Level11" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=185402577 instance=ExtResource("1_g1ol7")]
+
+[node name="Camera2D" parent="HBoxContainer/SubViewportContainer2/SubViewport/Level11/Player Two" parent_id_path=PackedInt32Array(185402577, 409621368) index="4" unique_id=141069638]
+enabled = false
+
+[node name="Camera2D" parent="HBoxContainer/SubViewportContainer2/SubViewport/Level11/Player One" parent_id_path=PackedInt32Array(185402577, 981215213) index="4" unique_id=141069638]
+enabled = false
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1605566195]
+offset_left = 430.0
+offset_top = -1.0
+offset_right = 440.0
+offset_bottom = 647.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=498973417]
+offset_left = 869.0
+offset_top = -5.0
+offset_right = 879.0
+offset_bottom = 643.0
+
+[editable path="HBoxContainer/SubViewportContainer/SubViewport/Level11"]
+[editable path="HBoxContainer/SubViewportContainer/SubViewport/Level11/Player Two"]
+[editable path="HBoxContainer/SubViewportContainer/SubViewport/Level11/Player Three"]
+[editable path="HBoxContainer/SubViewportContainer2/SubViewport/Level11"]
+[editable path="HBoxContainer/SubViewportContainer2/SubViewport/Level11/Player Two"]
+[editable path="HBoxContainer/SubViewportContainer2/SubViewport/Level11/Player One"]

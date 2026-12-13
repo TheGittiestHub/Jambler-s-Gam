@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b7fl58glnoa6e"]
+
+[ext_resource type="AudioStream" uid="uid://d4imr1ioh2uc4" path="res://Scenes/Title_screen.wav" id="1_kajln"]
+
+[sub_resource type="GDScript" id="GDScript_1owft"]
+resource_name = "Music"
+script/source = "extends AudioStreamPlayer2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_finished() -> void:
+	$\".\".play()
+"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=1877965689]
+stream = ExtResource("1_kajln")
+autoplay = true
+script = SubResource("GDScript_1owft")

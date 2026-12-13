@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://db207h3ukns3b"]
+
+[sub_resource type="GDScript" id="GDScript_tbyd2"]
+resource_name = "Overlord"
+script/source = "extends Node
+var Tutorialing = false
+var Tutorial = preload(\"res://Scenes/Tutorial.tscn\").instantiate()
+var Menu = preload(\"res://Scenes/Menu.tscn\").instantiate()
+var Died = false
+var Players = 1
+var Playing = false
+var OnePlayer = preload(\"res://Scenes/Level1-1.tscn\").instantiate()
+var TwoPlayers = preload(\"res://Scenes/Viewport2.tscn\").instantiate()
+var ThreePlayers = preload(\"res://Scenes/Viewport3.tscn\").instantiate()
+var FourPlayers = preload(\"res://Scenes/Viewport4.tscn\").instantiate()
+
+
+
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	add_child(Menu)
+	
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Tutorialing == true:
+		add_child(Tutorial)
+		remove_child(Menu)
+		Tutorialing = false
+	if Died == true:
+		Tutorialing = false
+		remove_child(Tutorial)
+		add_child(Menu)
+		Died = false
+		get_tree().reload_current_scene()
+	if Playing == true:
+		if Players == 1:
+			add_child(OnePlayer)
+			remove_child(Menu)
+		elif Players == 2:
+			add_child(TwoPlayers)
+			remove_child(Menu)
+		elif Players == 3:
+			add_child(ThreePlayers)
+			remove_child(Menu)
+		elif Players == 4:
+			add_child(FourPlayers)
+			remove_child(Menu)
+			
+			
+		
+		
+		
+"
+
+[node name="Overlord" type="Node" unique_id=180341646]
+script = SubResource("GDScript_tbyd2")

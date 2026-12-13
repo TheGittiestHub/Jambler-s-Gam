@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cstmwbfmiwfoj"]
+
+[ext_resource type="PackedScene" uid="uid://igmqesvhigvh" path="res://Scenes/Level1-2.tscn" id="1_ej2gl"]
+
+[sub_resource type="GDScript" id="GDScript_balkl"]
+resource_name = "Viewport"
+script/source = "extends Node
+var Restart = false
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Restart == true:
+		get_tree().reload_current_scene()
+"
+
+[node name="Viewport" type="Node" unique_id=1809295791]
+script = SubResource("GDScript_balkl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2006346085]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=778024919]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer" unique_id=903372292]
+handle_input_locally = false
+size = Vector2i(648, 648)
+render_target_update_mode = 4
+
+[node name="Level12" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=2011550393 instance=ExtResource("1_ej2gl")]
+position = Vector2(363, -130)
+
+[node name="Camera2D" parent="HBoxContainer/SubViewportContainer/SubViewport/Level12/Player Two" parent_id_path=PackedInt32Array(2011550393, 409621368) index="4" unique_id=141069638]
+enabled = false
+
+[node name="Camera2D2" type="Camera2D" parent="HBoxContainer/SubViewportContainer/SubViewport/Level12" unique_id=1363231444]
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="HBoxContainer" unique_id=350467696]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer2" unique_id=10483832]
+handle_input_locally = false
+size = Vector2i(648, 648)
+render_target_update_mode = 4
+
+[node name="Level11" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=1680128136 instance=ExtResource("1_ej2gl")]
+position = Vector2(337, -153)
+
+[node name="Camera2D2" type="Camera2D" parent="HBoxContainer/SubViewportContainer2/SubViewport/Level11" unique_id=2035055227]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1605566195]
+offset_left = 646.0
+offset_right = 656.0
+offset_bottom = 648.0
+
+[editable path="HBoxContainer/SubViewportContainer/SubViewport/Level12"]
+[editable path="HBoxContainer/SubViewportContainer/SubViewport/Level12/Player Two"]
