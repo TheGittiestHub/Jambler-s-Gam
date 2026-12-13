@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 			Spin()
 		if Key2 == true and Key4 == true and Key3 == false and Key1 == false:
 			$Visuals.play("Boosting")
-			Boost += 2
+			Boost += 1.4
 		elif Key2 == true and Key4 == false and CanTp == true and Key3 == false and Key1 == false:
 			TiltUp()
 			
@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 func Teleport():
 	if Key3 == true and Key1 == false and Key2 == false and Key4 == false:
 		if CanTp == true and Spinning == false and DrillRolling == false:
-			SPEED = 300
+			SPEED = 0
 			Boost = 0
 			CanTp = false
 			await get_tree().create_timer(0.5).timeout
@@ -147,7 +147,7 @@ func TiltDown():
 func Shoot():
 	if Shooting == true and Key1 == true and Key2 == false and Key3 == false and Key4 == false:
 		$Visuals.play("Gun Firing")
-		SPEED -= 50
+		SPEED -= 60
 		
 func Spin():
 	if Shooting == false and GunEmerging == false and GunRetracting == false:
